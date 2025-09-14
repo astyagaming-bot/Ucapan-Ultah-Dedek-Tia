@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ucapan Ultah Sulistiawati</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      margin: 0;
+    }
+    h1 {
+      color: #fff;
+      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
+    }
+    .game-board {
+      display: grid;
+      grid-template-columns: repeat(4, 100px);
+      grid-gap: 15px;
+      margin-top: 20px;
+    }
+    .card {
+      width: 100px;
+      height: 120px;
+      background: #fff;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      cursor: pointer;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
+      transform: scale(1);
+      transition: transform 0.2s;
+    }
+    .card:hover {
+      transform: scale(1.05);
+    }
+    .card.flipped {
+      background: #ffdde1;
+    }
+    .hidden {
+      visibility: hidden;
+    }
+    #message {
+      margin-top: 30px;
+      padding: 20px;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      max-width: 400px;
+      text-align: center;
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <h1>🎂 Game Memori Ucapan Ultah 🎂</h1>
+  <div class="game-board" id="gameBoard"></div>
+  <div id="message">
+    <h2>Selamat Ulang Tahun ke-20 Sulistiawati! 🎉</h2>
+    <p>Semoga hari spesialmu penuh kebahagiaan, doa terbaik, dan awal dari petualangan baru yang luar biasa. Jadilah selalu kuat, penuh cinta, dan menginspirasi! 💖</p>
+  </div>
+
+  <script>
+    const emojis = ["🎁","🎁","🎂","🎂","💖","💖","🎊","🎊"];
+    let shuffled = emojis.sort(() => 0.5 - Math.random());
+    let firstCard = null;
+    let secondCard = null;
+    let lockBoard = false;
+    let matches = 0;
+
+    const board = document.getElementById("gameBoard");
+
+    shuffled.forEach((emoji, idx) => {
+      const card = document.createElement("div");
+      card.classList.add("card");
+      card.dataset.emoji = emoji;
+      card.innerHTML = "❓";
+      card.addEventListener("click", flipCard);
+      board.appendChild(card);
+    });
+
+    function flipCard() {
+      if (lockBoard) return;
+      if (this === firstCard) return;
+
+      this.classList.add("flipped");
+      this.innerHTML = this.dataset.emoji;
+
+      if (!firstCard) {
+        firstCard = this;
+        return;
+      }
+
+      secondCard = this;
+      checkMatch();
+    }
+
+    function checkMatch() {
+      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
+        disableCards();
+        matches++;
+        if (matches === emojis.length / 2) {
+          document.getElementById("message").style.display = "block";
+        }
+      } else {
+        unflipCards();
+      }
+    }
+
+    function disableCards() {
+      firstCard.removeEventListener("click", flipCard);
+      secondCard.removeEventListener("click", flipCard);
+      resetBoard();
+    }
+
+    function unflipCards() {
+      lockBoard = true;
+      setTimeout(() => {
+        firstCard.classList.remove("flipped");
+        secondCard.classList.remove("flipped");
+        firstCard.innerHTML = "❓";
+        secondCard.innerHTML = "❓";
+        resetBoard();
+      }, 1000);
+    }
+
+    function resetBoard() {
+      [firstCard, secondCard] = [null, null];
+      lockBoard = false;
+    }
+  </script>
+</body>
+</html>
