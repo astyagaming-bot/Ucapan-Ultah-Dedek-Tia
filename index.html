@@ -1,140 +1,151 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ucapan Ultah Sulistiawati</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Selamat Ulang Tahun Tia 🎂</title>
   <style>
     body {
-      font-family: Arial, sans-serif;
-      background: linear-gradient(135deg, #ff9a9e, #fad0c4);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      min-height: 100vh;
       margin: 0;
-    }
-    h1 {
-      color: #fff;
-      text-shadow: 1px 1px 4px rgba(0,0,0,0.4);
-    }
-    .game-board {
-      display: grid;
-      grid-template-columns: repeat(4, 100px);
-      grid-gap: 15px;
-      margin-top: 20px;
-    }
-    .card {
-      width: 100px;
-      height: 120px;
-      background: #fff;
-      border-radius: 10px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 2rem;
-      cursor: pointer;
-      box-shadow: 0 4px 6px rgba(0,0,0,0.2);
-      transform: scale(1);
-      transition: transform 0.2s;
-    }
-    .card:hover {
-      transform: scale(1.05);
-    }
-    .card.flipped {
-      background: #ffdde1;
-    }
-    .hidden {
-      visibility: hidden;
-    }
-    #message {
-      margin-top: 30px;
-      padding: 20px;
-      background: #fff;
-      border-radius: 12px;
-      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
-      max-width: 400px;
+      padding: 0;
+      background: linear-gradient(135deg, #ff9a9e, #fad0c4, #fbc2eb, #a6c1ee);
+      background-size: 400% 400%;
+      animation: gradient 12s ease infinite;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
       text-align: center;
+      color: #fff;
+      overflow: hidden;
+    }
+
+    @keyframes gradient {
+      0% {background-position: 0% 50%;}
+      50% {background-position: 100% 50%;}
+      100% {background-position: 0% 50%;}
+    }
+
+    h1 {
+      margin-top: 80px;
+      font-size: 3em;
+      animation: fadeInDown 2s;
+    }
+
+    h2 {
+      font-weight: normal;
+      margin: 10px 0 40px;
+      animation: fadeIn 3s;
+    }
+
+    p {
+      font-size: 1.2em;
+      max-width: 600px;
+      margin: auto;
+      line-height: 1.6;
+      animation: fadeInUp 4s;
+    }
+
+    @keyframes fadeInDown {
+      from {opacity: 0; transform: translateY(-50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInUp {
+      from {opacity: 0; transform: translateY(50px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    .button {
+      margin-top: 50px;
+      padding: 15px 30px;
+      background: #ff6f91;
+      border: none;
+      border-radius: 30px;
+      font-size: 1.2em;
+      color: #fff;
+      cursor: pointer;
+      transition: transform 0.3s ease, background 0.3s ease;
+    }
+
+    .button:hover {
+      transform: scale(1.1);
+      background: #ff9671;
+    }
+
+    .hidden-message {
       display: none;
+      margin-top: 40px;
+      font-size: 1.5em;
+      font-weight: bold;
+      animation: fadeIn 2s;
+    }
+
+    /* Confetti */
+    .confetti {
+      position: fixed;
+      top: -10px;
+      width: 10px;
+      height: 10px;
+      background-color: #fff;
+      opacity: 0.7;
+      animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(100vh) rotate(360deg);
+      }
     }
   </style>
 </head>
 <body>
-  <h1>🎂 Game Memori Ucapan Ultah 🎂</h1>
-  <div class="game-board" id="gameBoard"></div>
-  <div id="message">
-    <h2>Selamat Ulang Tahun ke-20 Sulistiawati! 🎉</h2>
-    <p>Semoga hari spesialmu penuh kebahagiaan, doa terbaik, dan awal dari petualangan baru yang luar biasa. Jadilah selalu kuat, penuh cinta, dan menginspirasi! 💖</p>
+  <h1>🎉 Selamat Ulang Tahun, Sulistiawati! 🎂</h1>
+  <h2>Hari ini usiamu genap 20 tahun 🌸</h2>
+  <p>
+    Semoga di usia yang baru ini, semua mimpi-mimpimu semakin dekat dengan kenyataan.  
+    Semoga langkahmu selalu penuh kebahagiaan, rezekimu semakin luas, dan hatimu selalu dikelilingi orang-orang yang menyayangimu.  
+    Jadilah versi terbaik dari dirimu sendiri, karena kamu sangat istimewa 💖
+  </p>
+
+  <button class="button" onclick="showMessage()">Klik untuk kejutan 🎁</button>
+
+  <div class="hidden-message" id="message">
+    🎊 Happy 20th Birthday, Tia! 🎊 <br>
+    Semoga semakin cantik, sukses, dan bahagia selalu! 💐
   </div>
 
+  <!-- Musik otomatis -->
+  <audio id="music" autoplay loop>
+    <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    Browser kamu tidak mendukung audio.
+  </audio>
+
   <script>
-    const emojis = ["🎁","🎁","🎂","🎂","💖","💖","🎊","🎊"];
-    let shuffled = emojis.sort(() => 0.5 - Math.random());
-    let firstCard = null;
-    let secondCard = null;
-    let lockBoard = false;
-    let matches = 0;
-
-    const board = document.getElementById("gameBoard");
-
-    shuffled.forEach((emoji, idx) => {
-      const card = document.createElement("div");
-      card.classList.add("card");
-      card.dataset.emoji = emoji;
-      card.innerHTML = "❓";
-      card.addEventListener("click", flipCard);
-      board.appendChild(card);
-    });
-
-    function flipCard() {
-      if (lockBoard) return;
-      if (this === firstCard) return;
-
-      this.classList.add("flipped");
-      this.innerHTML = this.dataset.emoji;
-
-      if (!firstCard) {
-        firstCard = this;
-        return;
-      }
-
-      secondCard = this;
-      checkMatch();
+    function showMessage() {
+      document.getElementById("message").style.display = "block";
+      launchConfetti();
+      document.getElementById("music").play();
     }
 
-    function checkMatch() {
-      if (firstCard.dataset.emoji === secondCard.dataset.emoji) {
-        disableCards();
-        matches++;
-        if (matches === emojis.length / 2) {
-          document.getElementById("message").style.display = "block";
-        }
-      } else {
-        unflipCards();
+    function launchConfetti() {
+      for (let i = 0; i < 100; i++) {
+        const confetti = document.createElement("div");
+        confetti.classList.add("confetti");
+        document.body.appendChild(confetti);
+        confetti.style.left = Math.random() * window.innerWidth + "px";
+        confetti.style.backgroundColor = randomColor();
+        confetti.style.animationDuration = 2 + Math.random() * 3 + "s";
+        confetti.style.transform = "rotate(" + Math.random() * 360 + "deg)";
+        setTimeout(() => confetti.remove(), 5000);
       }
     }
 
-    function disableCards() {
-      firstCard.removeEventListener("click", flipCard);
-      secondCard.removeEventListener("click", flipCard);
-      resetBoard();
-    }
-
-    function unflipCards() {
-      lockBoard = true;
-      setTimeout(() => {
-        firstCard.classList.remove("flipped");
-        secondCard.classList.remove("flipped");
-        firstCard.innerHTML = "❓";
-        secondCard.innerHTML = "❓";
-        resetBoard();
-      }, 1000);
-    }
-
-    function resetBoard() {
-      [firstCard, secondCard] = [null, null];
-      lockBoard = false;
+    function randomColor() {
+      const colors = ["#ff6f91","#ff9671","#ffc75f","#f9f871","#a6c1ee","#fbc2eb"];
+      return colors[Math.floor(Math.random() * colors.length)];
     }
   </script>
 </body>
